@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.candy",
+      "sha256_cert_fingerprints": [
+        "8D:5F:E4:06:4B:43:91:75:40:6A:8E:27:A2:38:D7:8B:B9:CC:F8:E6:E9:B6:32:9C:67:C6:63:B9:FB:5D:DE:EF"
+      ]
+    }
+  }
+]
