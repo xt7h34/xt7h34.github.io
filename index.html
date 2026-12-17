@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lollipop</title>
+<meta name="theme-color" content="#ff4f8b">
+<style>
+  :root { --bg:#fff7fa; --card:#ffffff; --text:#1f1426; --muted:#6b5b73; --accent:#ff4f8b; --accent2:#a855f7; --border:#f3d9e4; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#150d1a; --card:#211528; --text:#f6ecf8; --muted:#b9a6c0; --border:#3a2644; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+         background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; }
+  .card { width:100%; max-width:380px; background:var(--card); border:1px solid var(--border); border-radius:28px;
+          padding:32px 24px; text-align:center; box-shadow:0 10px 40px rgba(255,79,139,.12); }
+  .logo { width:84px; height:84px; margin:0 auto 16px; border-radius:24px; display:flex; align-items:center; justify-content:center;
+          font-size:44px; background:linear-gradient(135deg,var(--accent),var(--accent2)); }
+  h1 { margin:0 0 6px; font-size:26px; }
+  p { margin:0 0 20px; color:var(--muted); line-height:1.6; }
+  .hash { display:inline-block; direction:ltr; font-weight:700; font-size:20px; padding:8px 16px; border-radius:999px;
+          background:rgba(255,79,139,.12); color:var(--accent); margin-bottom:18px; word-break:break-all; }
+  a.btn { display:block; padding:15px 18px; border-radius:16px; font-size:16px; font-weight:700; text-decoration:none; margin-top:10px; }
+  a.primary { color:#fff; background:linear-gradient(135deg,var(--accent),var(--accent2)); }
+  a.secondary { color:var(--text); border:1px solid var(--border); }
+  small { display:block; margin-top:18px; color:var(--muted); font-size:13px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo" aria-hidden="true">🍭</div>
+  <h1>Lollipop</h1>
+
+  <section id="profile" hidden>
+    <p>فيه حد بعتلك بروفايله على Lollipop</p>
+    <div class="hash" id="hash"></div>
+    <a class="btn primary" id="open" href="#">افتح البروفايل في التطبيق</a>
+  </section>
+
+  <section id="plain" hidden>
+    <p>حمّل التطبيق وابدأ.</p>
+  </section>
+
+  <a class="btn secondary" id="download" href="#">حمّل التطبيق (APK)</a>
+  <small id="hint" hidden>لو التطبيق متثبت عندك، دوس "افتح البروفايل في التطبيق". لو لسه، حمّله الأول وبعدين ارجع دوس على الرابط تاني.</small>
+</main>
+<script>
+  // The repository the APK is published in (the latest release has the newest APK).
+  var REPO = "xt7h34/Candy";
+  var RELEASES = "https://github.com/" + REPO + "/releases/latest";
+
+  document.getElementById("download").href = RELEASES;
+
+  var raw = new URLSearchParams(location.search).get("u") || "";
+  var hash = raw.trim();
+  var valid = /^[A-Za-z0-9_\-]{1,24}$/.test(hash);
+
+  if (valid) {
+    document.getElementById("profile").hidden = false;
+    document.getElementById("hint").hidden = false;
+    document.getElementById("hash").textContent = hash;
+    document.getElementById("open").href = "lollipop://u/" + encodeURIComponent(hash);
+    document.title = "Lollipop · " + hash;
+  } else {
+    document.getElementById("plain").hidden = false;
+  }
+</script>
+</body>
+</html>
